@@ -1,0 +1,92 @@
+.scene {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  background: #10262e;
+  font-family: inherit;
+}
+
+/* 12s loop: question -> answer -> feedback */
+.q { animation: q 12s infinite; }
+.a { animation: a 12s infinite; }
+.f { animation: f 12s infinite; }
+
+@keyframes q {
+  0%, 2% { opacity: 0; transform: translateY(8px); }
+  6%, 32% { opacity: 1; transform: none; }
+  36%, 100% { opacity: 0; }
+}
+@keyframes a {
+  0%, 36% { opacity: 0; transform: translateY(8px); }
+  40%, 66% { opacity: 1; transform: none; }
+  70%, 100% { opacity: 0; }
+}
+@keyframes f {
+  0%, 70% { opacity: 0; transform: translateY(8px); }
+  75%, 96% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+
+.bar {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: wave 0.5s ease-in-out infinite alternate;
+}
+@keyframes wave {
+  from { transform: scaleY(0.25); }
+  to { transform: scaleY(1); }
+}
+
+.wq { animation: wq 12s infinite; }
+.wa { animation: wa 12s infinite; }
+@keyframes wq {
+  0%, 2% { opacity: 0.15; }
+  6%, 32% { opacity: 1; }
+  36%, 100% { opacity: 0.15; }
+}
+@keyframes wa {
+  0%, 36% { opacity: 0.15; }
+  40%, 66% { opacity: 1; }
+  70%, 100% { opacity: 0.15; }
+}
+
+.ring {
+  stroke-dasharray: 138;
+  stroke-dashoffset: 138;
+  animation: ring 12s infinite;
+}
+@keyframes ring {
+  0%, 66% { stroke-dashoffset: 138; }
+  80%, 96% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 138; }
+}
+
+.blink {
+  animation: blink 4s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+.nod {
+  animation: nod 12s infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+@keyframes nod {
+  0%, 70% { transform: none; }
+  74% { transform: rotate(3deg); }
+  78%, 100% { transform: none; }
+}
+
+.rec { animation: rec 1.2s infinite; }
+@keyframes rec { 50% { opacity: 0.2; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene * { animation: none !important; }
+  .q, .a, .f { opacity: 1 !important; }
+}
